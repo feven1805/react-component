@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-
+import Loading from '../components/loading';
 function TasksPage() {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -25,14 +25,8 @@ function TasksPage() {
     }, 1000);
   }, []);
 
-  if (loading) {
-    return (
-      <div className="text-center p-8">
-        <div className="spinner w-10 h-10 border-4 border-gray-200 border-t-4 border-t-blue-500 rounded-full mx-auto"></div>
-        <p className="mt-4 text-gray-600 font-medium">Loading your tasks...</p>
-      </div>
-    );
-  }
+if (loading) return <Loading size="md" message="Loading your tasks..." />;
+
 
   if (error) {
     return (
